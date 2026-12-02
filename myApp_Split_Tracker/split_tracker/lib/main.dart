@@ -11,6 +11,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 import 'firebase_options.dart';
 import 'login_screen.dart';
+import 'pace_review.dart';
 import 'saved_goals.dart';
 
 // All of the app's shared information stays in this one Dart file.
@@ -199,6 +200,7 @@ class RaceAppModel extends ChangeNotifier {
         h < 0 ||
         m < 0 ||
         m >= 60 ||
+        !s.isFinite ||
         s < 0 ||
         s >= 60 ||
         (h == 0 && m == 0 && s == 0)) {
@@ -712,6 +714,19 @@ class ResultsScreen extends StatelessWidget {
                 );
               }
             },
+          ),
+          OutlinedButton.icon(
+            icon: const Icon(Icons.insights),
+            label: const Text('Review my kilometer splits'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => PaceReview(
+                  targetSeconds: pace,
+                  distanceMeters: distance,
+                  raceName: model.selectedDistance,
+                ),
+              ),
+            ),
           ),
           const SizedBox(height: 18),
           const Text(
